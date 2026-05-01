@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Context>
+    <Resource
+            name="webshopdb" type="javax.sql.DataSource"
+            maxActive="100" maxIdle="30" maxWait="10000"
+            url="jdbc:mysql://192.168.122.1:3306/online_shop"
+            driverClassName="com.mysql.jdbc.Driver"
+            username="root" password="root"
+    />
+</Context>
