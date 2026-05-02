@@ -8,6 +8,7 @@ import java.util.List;
 
 public interface OrderDAO {
     boolean createOrder(Order order, List<CartItem> cartItems);
+    boolean removeOrder(Order order);
     List<Order> getOrderHistory(int userId);
     Order getOrderById(int orderId);
     List<OrderItem> getOrderItems(int orderId);

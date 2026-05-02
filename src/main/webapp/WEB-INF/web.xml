@@ -7,9 +7,9 @@
 
   <display-name>Archetype Created Web Application</display-name>
 
-  <welcome-file-list>
-    <welcome-file>login.jsp</welcome-file>
-  </welcome-file-list>
+<!--  <welcome-file-list>-->
+<!--    <welcome-file>products.jsp</welcome-file>-->
+<!--  </welcome-file-list>-->
 
   <jsp-config>
     <jsp-property-group>

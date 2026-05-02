@@ -44,6 +44,25 @@ public class OrderDAOImpl implements OrderDAO {
     }
 
     @Override
+    public boolean removeOrder(Order order) {
+        if (order.getStatus().equals("PENDING")) {
+            String sql = "DELETE FROM orders " +
+                    "WHERE id = ?";
+            try (Connection conn = DBConnection2.getConnection();
+                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                pstmt.setInt(1, order.getId());
+                pstmt.executeUpdate();
+                return true;
+            } catch (SQLException e) {
+                e.printStackTrace();
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+
+    @Override
     public List<Order> getOrderHistory(int userId) {
         List<Order> orders = new ArrayList<>();
         String sql = "SELECT o.*, SUM(oi.quantity * oi.price) as total " +

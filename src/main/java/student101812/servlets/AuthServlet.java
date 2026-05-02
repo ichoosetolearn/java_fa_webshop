@@ -26,6 +26,7 @@ public class AuthServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getPathInfo();
         if (action == null) action = "";
+        action = action.replaceAll("/$", "");
 
         switch (action) {
             case "/register":
@@ -43,6 +44,7 @@ public class AuthServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getPathInfo();
         if (action == null) action = "";
+        action = action.replaceAll("/$", "");
 
         switch (action) {
             case "/logout":
@@ -102,7 +104,18 @@ public class AuthServlet extends HttpServlet {
             c.setMaxAge(0);
             resp.addCookie(c);
 
-            resp.sendRedirect(req.getContextPath() + "/products");
+//            resp.sendRedirect(req.getContextPath() + "/products");
+//            System.out.println(req.getContextPath() + "/products");
+//            System.out.println(req.getSession().getAttribute("loginCaller"));
+//            System.out.println(req.getSession().getAttribute("loginCaller").toString());
+//            resp.sendRedirect(req.getSession().getAttribute("loginCaller").toString());
+
+            if (req.getSession().getAttribute("loginCaller") == null) {
+                resp.sendRedirect(req.getContextPath() + "/products");
+            } else {
+                resp.setStatus(HttpServletResponse.SC_TEMPORARY_REDIRECT);
+                resp.setHeader("Location", req.getSession().getAttribute("loginCaller").toString());
+            }
         } else {
             resp.sendRedirect(req.getContextPath() + "/login.jsp?error=1");
         }
@@ -110,6 +123,7 @@ public class AuthServlet extends HttpServlet {
 
     private void logout(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         req.getSession().invalidate();
-        resp.sendRedirect(req.getContextPath() + "/login.jsp");
+//        resp.sendRedirect(req.getContextPath() + "/login.jsp");
+        resp.sendRedirect(req.getContextPath() + "/products");
     }
 }

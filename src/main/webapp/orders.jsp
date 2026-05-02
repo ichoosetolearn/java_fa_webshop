@@ -17,13 +17,22 @@
                     <th>Дата</th>
                     <th>Статус</th>
                     <th>Сумма</th>
+                    <th>Действия</th>
                 </tr>
                 <c:forEach var="order" items="${orders}">
                     <tr>
-                        <td>#${order.id}</td>
+                        <td><a href="${pageContext.request.contextPath}/order/details?id=${order.id}">#${order.id}</a></td>
                         <td><fmt:formatDate value="${order.orderDate}" pattern="dd.MM.yyyy HH:mm"/></td>
                         <td>${order.status}</td>
                         <td>${order.total} руб.</td>
+                        <td>
+                            <c:if test="${order.status eq 'PENDING'}">
+                                <form action="${pageContext.request.contextPath}/order/remove" method="get">
+                                    <input type="hidden" name="id" value="${order.id}">
+                                    <button type="submit">Удалить</button>
+                                </form>
+                            </c:if>
+                        </td>
                     </tr>
                 </c:forEach>
             </table>

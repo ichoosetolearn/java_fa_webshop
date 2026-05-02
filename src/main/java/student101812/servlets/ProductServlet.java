@@ -31,6 +31,7 @@ public class ProductServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getPathInfo();
         if (action == null) action = "";
+        action = action.replaceAll("/$", "");
         User user = (User) req.getSession().getAttribute("user");
 
         if (user != null) {

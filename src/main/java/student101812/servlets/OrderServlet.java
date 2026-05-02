@@ -1,8 +1,6 @@
 package student101812.servlets;
 
-import student101812.beans.User;
-import student101812.beans.Order;
-import student101812.beans.CartItem;
+import student101812.beans.*;
 import student101812.dao.OrderDAO;
 import student101812.dao.OrderDAOImpl;
 import student101812.dao.CartDAO;
@@ -25,9 +23,14 @@ public class OrderServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getPathInfo();
         if (action == null) action = "";
+        action = action.replaceAll("/$", "");
 
         User user = (User) req.getSession().getAttribute("user");
         if (user == null) {
+//            System.out.println(req.getRequestURI());
+//            System.out.println(req.getContextPath());
+//            System.out.println(req.getPathInfo());
+            req.getSession().setAttribute("loginCaller", req.getRequestURI());
             resp.sendRedirect(req.getContextPath() + "/login.jsp");
             return;
         }
@@ -45,9 +48,11 @@ public class OrderServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getPathInfo();
         if (action == null) action = "";
+        action = action.replaceAll("/$", "");
 
         User user = (User) req.getSession().getAttribute("user");
         if (user == null) {
+            req.getSession().setAttribute("loginCaller", req.getRequestURL());
             resp.sendRedirect(req.getContextPath() + "/login.jsp");
             return;
         }
@@ -55,6 +60,12 @@ public class OrderServlet extends HttpServlet {
         switch (action) {
             case "":
                 viewOrderHistory(req, resp, user);
+                break;
+            case "/details":
+                showOrderDetails(req, resp);
+                break;
+            case "/remove":
+                removeOrder(req, resp);
                 break;
             default:
                 resp.sendError(HttpServletResponse.SC_NOT_FOUND);
@@ -81,9 +92,36 @@ public class OrderServlet extends HttpServlet {
         }
     }
 
+    private void removeOrder(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        int orderId = Integer.parseInt(req.getParameter("id"));
+        Order order = orderDAO.getOrderById(orderId);
+
+        if (orderDAO.removeOrder(order)) {
+            resp.sendRedirect(req.getContextPath() + "/order");
+        } else {
+            resp.sendRedirect(req.getContextPath() + "/order?error=1");
+        }
+    }
+
     private void viewOrderHistory(HttpServletRequest req, HttpServletResponse resp, User user) throws ServletException, IOException {
         List<Order> orders = orderDAO.getOrderHistory(user.getId());
         req.setAttribute("orders", orders);
         req.getRequestDispatcher("/orders.jsp").forward(req, resp);
+    }
+
+    private void showOrderDetails(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        int orderId = Integer.parseInt(req.getParameter("id"));
+        Order order = orderDAO.getOrderById(orderId);
+        List<OrderItem> orderItems = orderDAO.getOrderItems(orderId);
+        double total = 0;
+
+        for (OrderItem item : orderItems) {
+            total += item.getPrice() * item.getQuantity();
+        }
+
+        req.setAttribute("total", total);
+        req.setAttribute("order", order);
+        req.setAttribute("orderItems", orderItems);
+        req.getRequestDispatcher("/order-details.jsp").forward(req, resp);
     }
 }
