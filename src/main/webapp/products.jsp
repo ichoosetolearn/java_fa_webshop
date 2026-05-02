@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
 <html>
 <head>
     <title>Товары</title>
@@ -23,14 +24,12 @@
                     <p>${product.description}</p>
                     <p>Цена: ${product.price} руб.</p>
                     <a href="${pageContext.request.contextPath}/products/details?id=${product.id}">Подробнее</a>
-                    <c:if test="${not empty sessionScope.user}">
-                        <form action="${pageContext.request.contextPath}/cart/add" method="post">
-                            <input type="hidden" name="productId" value="${product.id}">
-                            <label for="quantity">Количество:</label>
-                            <input type="number" id="quantity" name="quantity" value="1" min="1">
-                            <button type="submit">В корзину</button>
-                        </form>
-                    </c:if>
+                    <form action="${pageContext.request.contextPath}/cart/add" method="post">
+                        <input type="hidden" name="productId" value="${product.id}">
+                        <label for="quantity">Количество:</label>
+                        <input type="number" id="quantity" name="quantity" value="1" min="1">
+                        <button type="submit">В корзину</button>
+                    </form>
                 </div>
             </c:forEach>
         </div>
