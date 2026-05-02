@@ -2,17 +2,22 @@ package student101812.servlets;
 
 import student101812.beans.Product;
 import student101812.beans.Category;
+import student101812.beans.User;
 import student101812.dao.ProductDAO;
 import student101812.dao.ProductDAOImpl;
 import student101812.dao.CategoryDAO;
 import student101812.dao.CategoryDAOImpl;
+import student101812.dao.CartDAO;
+import student101812.dao.CartDAOImpl;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 //@WebServlet(urlPatterns = {"/", "/products/*"})
@@ -20,11 +25,17 @@ import java.util.List;
 public class ProductServlet extends HttpServlet {
     private ProductDAO productDAO = new ProductDAOImpl();
     private CategoryDAO categoryDAO = new CategoryDAOImpl();
+    private CartDAO cartDAO = new CartDAOImpl();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getPathInfo();
         if (action == null) action = "";
+        User user = (User) req.getSession().getAttribute("user");
+
+        if (user != null) {
+            req.getSession().setAttribute("cartItemCount", cartDAO.getItemCount(user.getId()));
+        }
 
         switch (action) {
             case "":

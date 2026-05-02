@@ -14,10 +14,10 @@
         </c:if>
         <form action="${pageContext.request.contextPath}/auth/login" method="post">
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+            <input type="email" id="email" name="email" required value="test@test.test">
             <br>
             <label for="password">Пароль:</label>
-            <input type="password" id="password" name="password" required>
+            <input type="password" id="password" name="password" required value="test">
             <br>
             <button type="submit">Войти</button>
         </form>

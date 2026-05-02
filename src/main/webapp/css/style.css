@@ -109,3 +109,14 @@ h1 {
     margin: 0 auto;
     padding: 20px;
 }
+
+.cookies {
+    font-size: 14;
+    color: #999
+}
+
+footer p a {
+    font-size: 14;
+    color: #999
+}
+
